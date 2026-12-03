@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05060a">
+  <meta
+    name="description"
+    content="Froo-Ti — a responsive, spatial TV-OS styled streaming launcher with premium and free modes."
+  >
+  <title>Froo-Ti — Streaming OS</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-mode="premium">
+  <div class="backdrop" aria-hidden="true">
+    <div class="wallpaper-layer" id="wallpaper-a">
+      <img class="wallpaper-side-image" alt="" />
+    </div>
+    <div class="wallpaper-layer" id="wallpaper-b">
+      <img class="wallpaper-side-image" alt="" />
+    </div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="wallpaper-scrim"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" aria-label="Froo-Ti home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8.2 5.4v13.2L19 12 8.2 5.4Z" fill="currentColor"></path>
+              <path d="M12 2v2M12 20v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"></path>
+            </svg>
+          </span>
+          <span class="brand-name">Froo<span>-Ti</span></span>
+          <span class="brand-badge">OS</span>
+        </div>
+
+        <div class="top-actions">
+          <div
+            class="mode-switch mode-switch--compact"
+            data-mode-switch
+            data-active="premium"
+            role="radiogroup"
+            aria-label="Content mode"
+          >
+            <span class="mode-thumb" aria-hidden="true"></span>
+            <button class="mode-choice" type="button" data-mode-choice="premium" role="radio" aria-checked="true">
+              Premium
+            </button>
+            <button class="mode-choice" type="button" data-mode-choice="free" role="radio" aria-checked="false">
+              Free
+            </button>
+          </div>
+
+          <div class="wallpaper-nav" role="group" aria-label="Wallpaper navigation">
+            <button
+              class="wallpaper-nav-button"
+              id="wallpaper-prev"
+              type="button"
+              aria-label="Previous wallpaper"
+              disabled
+            >
+              <span aria-hidden="true">&lt;</span>
+            </button>
+            <button
+              class="wallpaper-nav-button"
+              id="wallpaper-next"
+              type="button"
+              aria-label="Next wallpaper"
+              disabled
+            >
+              <span aria-hidden="true">&gt;</span>
+            </button>
+          </div>
+
+          <button class="clock" id="clock" type="button" aria-label="Live clock">
+            <span class="clock-time" id="clock-time">--:--:--</span>
+            <span class="clock-date" id="clock-date">Loading</span>
+          </button>
+
+          <button
+            class="icon-button"
+            id="settings-button"
+            type="button"
+            aria-label="Open settings"
+            aria-haspopup="dialog"
+            aria-controls="settings-modal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="hero" aria-labelledby="greeting">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="eyebrow-mode">Premium mode</span>
+          </p>
+          <h1 id="greeting">Good evening.</h1>
+          <p class="hero-sub" id="hero-sub">
+            Your premium streaming lineup, arranged for the big screen.
+          </p>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-mode">
+            <div
+              class="mode-switch mode-switch--hero"
+              data-mode-switch
+              data-active="premium"
+              role="radiogroup"
+              aria-label="Switch between premium and free apps"
+            >
+              <span class="mode-thumb" aria-hidden="true"></span>
+              <button class="mode-choice" type="button" data-mode-choice="premium" role="radio" aria-checked="true">
+                Premium
+              </button>
+              <button class="mode-choice" type="button" data-mode-choice="free" role="radio" aria-checked="false">
+                Free
+              </button>
+            </div>
+            <span class="mode-meta" id="mode-meta">4 premium apps</span>
+          </div>
+
+          <div class="active-theme-chip">
+            <span class="theme-dot" id="theme-dot" aria-hidden="true"></span>
+            <span>Theme</span>
+            <strong id="active-theme-name">Midnight</strong>
+            <button class="chip-link" id="browse-themes" type="button">Browse</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="apps-section" aria-labelledby="apps-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Library</p>
+            <h2 id="apps-title">Premium apps</h2>
+          </div>
+          <span class="app-count" id="app-count">4 apps</span>
+        </div>
+        <div class="app-grid" id="app-grid" data-count="4"></div>
+      </section>
+
+      <footer class="keyboard-hint" aria-label="Keyboard shortcuts">
+        <span><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open app</span>
+        <span><kbd>Esc</kbd> Close settings</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="sr-status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section
+      class="settings-panel"
+      id="settings-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+      tabindex="-1"
+    >
+      <header class="settings-head">
+        <div>
+          <p class="section-kicker">FROO-TI OS</p>
+          <h2 id="settings-title">Settings</h2>
+        </div>
+        <button class="icon-button" id="close-settings" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <nav class="settings-nav" role="tablist" aria-label="Settings sections">
+          <button
+            class="settings-tab is-active"
+            id="tab-themes"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-themes"
+            data-settings-tab="themes"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.8 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.8-10-8.8Z"></path>
+              <circle cx="7.5" cy="11.5" r=".6" fill="currentColor" stroke="none"></circle>
+              <circle cx="10" cy="7.3" r=".6" fill="currentColor" stroke="none"></circle>
+              <circle cx="15" cy="7.3" r=".6" fill="currentColor" stroke="none"></circle>
+              <circle cx="18" cy="11.5" r=".6" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span>Themes</span>
+            <span class="tab-count" id="theme-count">0</span>
+          </button>
+
+          <button
+            class="settings-tab"
+            id="tab-specs"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-specs"
+            data-settings-tab="specs"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+            </svg>
+            <span>Device Specs</span>
+          </button>
+
+          <p class="settings-nav-note">
+            Themes are discovered from <code>./Theme/</code>. Wallpapers and accents update instantly.
+          </p>
+        </nav>
+
+        <div class="settings-content">
+          <section
+            class="settings-page"
+            id="panel-themes"
+            role="tabpanel"
+            aria-labelledby="tab-themes"
+            data-settings-panel="themes"
+          >
+            <div class="settings-page-head">
+              <div>
+                <h3>Theme library</h3>
+                <p>Choose a mood. The wallpaper and accent styling change together.</p>
+              </div>
+              <button class="ghost-button" id="shuffle-wallpaper" type="button" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22"></path>
+                  <path d="m18 2 4 4-4 4"></path>
+                  <path d="M2 6h1.9c1.5 0 2.9.9 3.4 2.3"></path>
+                  <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path>
+                  <path d="m18 14 4 4-4 4"></path>
+                </svg>
+                Next wallpaper
+              </button>
+            </div>
+
+            <div class="theme-grid" id="theme-grid"></div>
+
+            <p class="settings-footnote">
+              Want more themes? Add a folder with images to <code>./Theme/</code>, then run
+              <code>node scripts/generate-manifest.js</code>.
+            </p>
+          </section>
+
+          <section
+            class="settings-page"
+            id="panel-specs"
+            role="tabpanel"
+            aria-labelledby="tab-specs"
+            data-settings-panel="specs"
+            hidden
+          >
+            <div class="settings-page-head">
+              <div>
+                <h3>Device specifications</h3>
+                <p>Queried live from this device every time Settings opens. Nothing is cached or stored.</p>
+              </div>
+              <button class="ghost-button" id="refresh-specs" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                  <path d="M21 3v6h-6"></path>
+                </svg>
+                Re-scan
+              </button>
+            </div>
+
+            <div class="spec-meta" id="spec-meta"></div>
+            <div class="specs-grid" id="specs-grid"></div>
+
+            <p class="settings-footnote">
+              Some hardware and network fields are only exposed by Chromium-based browsers.
+              Unsupported values are shown as &ldquo;Not exposed&rdquo;.
+            </p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./manifest.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
